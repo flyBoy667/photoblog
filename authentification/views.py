@@ -23,7 +23,7 @@ def login_page(request):
             )
             if user is not None:
                 login(request, user)
-                message = f"Bonjour {user.username} vous etes conncete"
+                return redirect("home")
             else:
                 message = "Identifiants invalides"
 
