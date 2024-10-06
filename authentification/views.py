@@ -53,10 +53,10 @@ def signup_page(request):
 
 @login_required
 def upload_profile_photo(request):
-    form = forms.UploadProfilePhotoForm()
+    form = forms.UploadProfilePhotoForm(instance=request.user)
     if request.method == 'POST':
         form = forms.UploadProfilePhotoForm(request.POST, request.FILES, instance=request.user)
         if form.is_valid():
             form.save()
-            return render(request, 'blog/home.html')
-    return render(request, 'authentification/upload_profile_photo.html', {'form': form})
+            return redirect('home')
+    return render(request, 'authentification/upload_profile_photo.html', context={'form': form})
