@@ -14,7 +14,8 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView, PasswordChangeDoneView
@@ -42,4 +43,12 @@ urlpatterns = [
 
     path('signup/', authentification.views.signup_page, name='signup'),
     path('home/', blog.views.home, name='home'),
+
+    path('photo/upload/', blog.views.photo_upload, name='photo_upload'),
+    path('change-profile-image/', authentification.views.upload_profile_photo, name='upload_profile_photo'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL, document_root=settings.MEDIA_ROOT
+    )

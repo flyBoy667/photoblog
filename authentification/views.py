@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
 from django.views.generic import View
+from django.contrib.auth.decorators import login_required
 
 from authentification.forms import LoginForm
 from . import forms
@@ -48,3 +49,14 @@ def signup_page(request):
             login(request, user)
             return redirect(settings.LOGIN_REDIRECT_URL)
     return render(request, 'authentification/signup.html', {'form': form})
+
+
+@login_required
+def upload_profile_photo(request):
+    form = forms.UploadProfilePhotoForm()
+    if request.method == 'POST':
+        form = forms.UploadProfilePhotoForm(request.POST, request.FILES, instance=request.user)
+        if form.is_valid():
+            form.save()
+            return render(request, 'blog/home.html')
+    return render(request, 'authentification/upload_profile_photo.html', {'form': form})
