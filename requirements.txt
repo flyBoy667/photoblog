@@ -34,3 +34,5 @@ tomlkit==0.13.2
 typing_extensions==4.12.2
 uvicorn==0.30.6
 virtualenv==20.26.3
+
+pillow~=10.4.0
