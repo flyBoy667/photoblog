@@ -35,6 +35,12 @@ class Blog(models.Model):
     starred = models.BooleanField(default=False)
     word_count = models.IntegerField(null=True, blank=True)
 
+    class Meta:
+        # Permission personalise
+        permissions = [
+            ('change_blog_title', "Peut changer le titre d'un billet")
+        ]
+
     def _get_word_count(self):
         return len(self.content.split(' '))
 
