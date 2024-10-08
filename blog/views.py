@@ -2,7 +2,7 @@ from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import render, redirect, get_object_or_404
 from django.forms import formset_factory
 from blog import models
-from blog.forms import PhotoForm, BlogForm, DeleteBlogForm
+from blog.forms import PhotoForm, BlogForm, DeleteBlogForm, FollowUserForm
 
 
 # Create your views here.
@@ -45,9 +45,9 @@ def blog_and_photo_upload(request):
             photo.save()
 
             blog = blog_form.save(commit=False)
-            blog.author = request.user
             blog.photo = photo
             blog.save()
+            blog.contributors.add(request.user, through_defaults={"contribution": "Auteur Principal"})
             return redirect('home')
 
     context = {'blog_form': blog_form, 'photo_form': photo_form}
@@ -101,3 +101,15 @@ def create_multiple_photos(request):
             return redirect('home')
 
     return render(request, 'blog/create_multiple_photos.html', {'formset': formset})
+
+
+@login_required
+def follow_users(request):
+    form = FollowUserForm(instance=request.user)
+    if request.method == 'POST':
+        form = FollowUserForm(request.POST, instance=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+
+    return render(request, 'blog/follow_users_form.html', {'form': form})

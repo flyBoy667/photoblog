@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth import get_user_model
 
 from blog.models import Photo, Blog
 
@@ -19,3 +20,9 @@ class BlogForm(forms.ModelForm):
 
 class DeleteBlogForm(forms.Form):
     delete_blog = forms.BooleanField(widget=forms.HiddenInput, initial=True)
+
+
+class FollowUserForm(forms.ModelForm):
+    class Meta:
+        model = get_user_model()
+        fields = ['follows']
