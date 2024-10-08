@@ -30,7 +30,7 @@ urlpatterns = [
         template_name='authentification/login.html',
         redirect_authenticated_user=True),
          name='login'),
-    path('logout/', LogoutView.as_view(), name='logout'),
+    path('logout/', authentification.views.logout_user, name='logout'),
 
     path('change-password/', PasswordChangeView.as_view(
         template_name='authentification/password_change_form.html'),

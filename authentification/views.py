@@ -60,3 +60,8 @@ def upload_profile_photo(request):
             form.save()
             return redirect('home')
     return render(request, 'authentification/upload_profile_photo.html', context={'form': form})
+
+
+def logout_user(request):
+    logout(request)
+    return redirect('login')

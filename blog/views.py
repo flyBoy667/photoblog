@@ -1,4 +1,4 @@
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import render, redirect, get_object_or_404
 from django.forms import formset_factory
 from blog import models
@@ -14,6 +14,7 @@ def home(request):
 
 
 @login_required
+@permission_required('blog.add_photo', raise_exception=True)
 def photo_upload(request):
     form = PhotoForm()
 
@@ -28,6 +29,7 @@ def photo_upload(request):
     return render(request, 'blog/photo_upload.html', {'form': form})
 
 
+@permission_required(['blog.add_photo', 'blog.add_blog'], raise_exception=True)
 @login_required
 def blog_and_photo_upload(request):
     blog_form = BlogForm()
@@ -58,6 +60,7 @@ def view_blog(request, blog_id):
     return render(request, 'blog/view_blog.html', {'blog': blog})
 
 
+@permission_required('blog.change_blog', raise_exception=True)
 @login_required
 def edit_blog(request, blog_id):
     blog = get_object_or_404(models.Blog, id=blog_id)
@@ -81,6 +84,7 @@ def edit_blog(request, blog_id):
     return render(request, 'blog/edit_blog.html', context)
 
 
+@permission_required('blog.add_photo', raise_exception=True)
 @login_required
 def create_multiple_photos(request):
     PhotoFormSet = formset_factory(PhotoForm, extra=5)
