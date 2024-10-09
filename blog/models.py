@@ -32,7 +32,7 @@ class Blog(models.Model):
     content = models.CharField(max_length=5000, verbose_name='Contenu')
     # author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True)
     contributors = models.ManyToManyField(settings.AUTH_USER_MODEL, through='BlogContributor',
-                                         related_name='contributions')
+                                          related_name='contributions')
     date_created = models.DateTimeField(auto_now_add=True)
     starred = models.BooleanField(default=False)
     word_count = models.IntegerField(null=True, blank=True)

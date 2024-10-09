@@ -15,7 +15,7 @@ class User(AbstractUser):
     )
 
     profile_photo = models.ImageField(verbose_name="photo de profile")
-    role = models.CharField(max_length=30, choices=ROLE_CHOICES, verbose_name="role")
+    role = models.CharField(max_length=30, choices=ROLE_CHOICES, verbose_name="Role")
     follows = models.ManyToManyField(
         'self',
         limit_choices_to={'role': CREATOR},
