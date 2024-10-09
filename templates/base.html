@@ -1,4 +1,5 @@
 {% load static %}
+{% load navigation_tags %}
 <html>
 <head>
     <title>FotoBlog</title>
@@ -14,18 +15,27 @@
         {% else %}
             <img class="avatar" src="{% static 'images/default_profile.png' %}">
         {% endif %}
-        <p><a href="{% url 'home' %}">Accueil</a></p>
-        <p><a href="{% url 'photo_feed' %}">Flux de photos</a></p>
+        <p>
+            <a href="{% url 'home' %}" class="{% active_class 'home' %}">
+                Accueil
+            </a>
+        </p>
+        <p><a href="{% url 'photo_feed' %}" class="{% active_class 'photo_feed' %}">Flux de photos</a></p>
         {% if perms.blog.add_blog %}
-            <p><a href="{% url 'blog_create' %}">Écrire un billet</a></p>
+            <p><a href="{% url 'blog_create' %}" class="{% active_class 'blog_create' %}">Écrire un billet</a></p>
         {% endif %}
         {% if perms.blog.add_photo %}
-            <p><a href="{% url 'photo_upload' %}">Téléverser une photo</a></p>
-            <p><a href="{% url 'create_multiple_photos' %}">Téléverser plusieurs photos</a></p>
+            <p><a href="{% url 'photo_upload' %}" class="{% active_class 'photo_upload' %}">Téléverser une photo</a></p>
+            <p><a href="{% url 'create_multiple_photos' %}" class="{% active_class 'create_multiple_photos' %}">Téléverser
+                plusieurs
+                photos</a></p>
         {% endif %}
-        <p><a href="{% url 'follow_users' %}">Suivre des utilisateurs</a></p>
-        <p><a href="{% url 'upload_profile_photo' %}">Changer la photo de profil</a></p>
-        <p><a href="{% url 'password_change' %}">Changer le mot de passe</a></p>
+        <p><a href="{% url 'follow_users' %}" class="{% active_class 'follow_users' %}">Suivre des utilisateurs</a></p>
+        <p><a href="{% url 'upload_profile_photo' %}" class="{% active_class 'upload_profile_photo' %}">Changer la photo
+            de profil</a>
+        </p>
+        <p><a href="{% url 'password_change' %}" class="{% active_class 'password_change' %}">Changer le mot de
+            passe</a></p>
         <p><a href="{% url 'logout' %}">Se déconnecter</a></p>
     {% endif %}
 </div>

@@ -1,10 +1,18 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h2>{{ blog.title }}</h2>
-    {% if user in blog.contributors.all %}
-        <p><a href="{% url 'edit_blog' blog.id %}">Modifier le billet</a></p>
-    {% endif %}
-    <img src="{{ blog.photo.image.url }}">
-    <p>{{ blog.photo.caption }}</p>
-    <p>{{ blog.content }}</p>
+    <article class="blog-post">
+        <header class="blog-header">
+            <h1 class="blog-title">{{ blog.title }}</h1>
+            {% if user in blog.contributors.all %}
+                <a href="{% url 'edit_blog' blog.id %}" class="edit-link">Modifier le billet</a>
+            {% endif %}
+        </header>
+        <figure class="blog-image">
+            <img src="{{ blog.photo.image.url }}" alt="{{ blog.title }}" class="blog-photo">
+            <figcaption class="blog-caption">{{ blog.photo.caption }}</figcaption>
+        </figure>
+        <div class="blog-content">
+            {{ blog.content|linebreaks }}
+        </div>
+    </article>
 {% endblock content %}

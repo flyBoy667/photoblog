@@ -1,58 +1,687 @@
-html {
-    font-family: Arial;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #3a0ca3;
+    --secondary: #f72585;
+    --accent: #4cc9f0;
+    --background: #f8f9fa;
+    --surface: #ffffff;
+    --text: #2b2d42;
+    --text-light: #8d99ae;
+    --border: #e0e0e0;
+    --success: #2ec4b6;
+    --error: #e71d36;
+    --warning: #ff9f1c;
 }
 
-/* The sidebar menu */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
 .sidebar {
-    height: 100%; /* Full-height: remove this if you want "auto" height */
-    width: 220px; /* Set the width of the sidebar */
-    position: fixed; /* Fixed Sidebar (stay in place on scroll) */
-    z-index: 1; /* Stay on top */
-    top: 0; /* Stay at the top */
-    left: 0;
-    background-color: #1d3030;
-    color:  #ffffe6;
-    overflow-x: hidden; /* Disable horizontal scroll */
-    padding-top: 15px;
-    padding-left: 10px;
-    padding-right: 10px;
+    width: 280px;
+    background-color: var(--primary);
+    color: var(--surface);
+    padding: 2rem;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
 }
 
-/* The navigation menu links */
-.sidebar a {
-    text-decoration: none;
-    color:  #ffffe6;
-    display: block;
+.sidebar h1 {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
 }
 
-/* When you mouse over the navigation links, change their color */
-.sidebar a:hover {
-    color: #f1f1f1;
-}
-
-/* Style page content */
-.main {
-    margin-left: 240px; /* Same as the width of the sidebar */
-    padding: 20px;
+.sidebar h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent);
 }
 
 .avatar {
-    width: 80%;
-    border-radius: 10%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 1.5rem;
     display: block;
-    margin: auto;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    border: 4px solid var(--accent);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.05) rotate(5deg);
+    box-shadow: 0 0 20px rgba(76, 201, 240, 0.6);
+}
+
+.sidebar a {
+    display: block;
+    color: var(--surface);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.sidebar a.active {
+    background-color: var(--accent); /* Couleur d'arrière-plan spécifique pour le lien actif */
+    color: var(--primary); /* Couleur du texte pour le lien actif */
+    font-weight: bold;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.2); /* Ajoute une légère ombre pour le mettre en évidence */
+}
+
+.sidebar a:hover::before {
+    left: 100%;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.main {
+    flex-grow: 1;
+    margin-left: 280px;
+    padding: 2rem;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 2px;
 }
 
 .grid-container {
     display: grid;
-    grid-template-columns: auto auto auto;
-    padding: 20px;
-    text-align: center;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.post {
+    background-color: var(--surface);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.post:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .post img {
-    width: 80%;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.post:hover img {
+    transform: scale(1.05);
+}
+
+.post-content {
+    padding: 1.5rem;
+}
+
+.post h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+.post p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.post strong {
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.post a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+span.page-navigator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.page-navigator a, .page-navigator span {
+    padding: 0.75rem 1.25rem;
+    margin: 0.25rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.page-navigator a {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+
+.page-navigator a:hover {
+    background-color: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.page-navigator span {
+    background-color: var(--border);
+    color: var(--text);
+}
+
+form {
+    background-color: var(--surface);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form textarea,
+form select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form textarea:focus,
+form select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(58, 12, 163, 0.1);
+    outline: none;
+}
+
+form button {
+    background-color: var(--primary);
+    color: var(--surface);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+form button:hover {
+    background-color: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.post {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ajout d'animations pour les liens de la sidebar */
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.sidebar a {
+    animation: slideIn 0.3s ease-out forwards;
+    opacity: 0;
+}
+
+.sidebar a:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.sidebar a:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.sidebar a:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.sidebar a:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.sidebar a:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.sidebar a:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.sidebar a:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+.sidebar a:nth-child(8) {
+    animation-delay: 0.8s;
+}
+
+/* Styles supplémentaires pour améliorer l'apparence globale */
+.post::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    z-index: 1;
+}
+
+.post:hover::before {
+    height: 100%;
+    opacity: 0.1;
+    transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+.post-date {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--surface);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* Styles pour les messages flash (succès, erreur, etc.) */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.message-success {
+    background-color: var(--success);
+    color: var(--surface);
+}
+
+.message-error {
+    background-color: var(--error);
+    color: var(--surface);
+}
+
+.message-warning {
+    background-color: var(--warning);
+    color: var(--text);
+}
+
+/* Style pour le bouton de retour en haut de page */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--primary);
+    color: var(--surface);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: var(--secondary);
+    transform: translateY(-5px);
+}
+
+/* Amélioration du style pour les formulaires de connexion et d'inscription */
+.auth-form {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--surface);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.auth-form h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-form input {
+    margin-bottom: 1rem;
+}
+
+.auth-form button {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.auth-links a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-links a:hover {
+    color: var(--secondary);
+}
+
+.pagination {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.pagination-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+}
+
+.pagination-item {
+    margin: 0 0.25rem;
+}
+
+.pagination-link,
+.pagination-text {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.pagination-link {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+
+.pagination-link:hover,
+.pagination-link:focus {
+    background-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.pagination-text {
+    background-color: var(--accent);
+    color: var(--text);
+}
+
+.pagination-current {
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .pagination-list {
+        flex-wrap: wrap;
+    }
+
+    .pagination-item {
+        margin: 0.25rem;
+    }
+}
+
+/* Animation pour les liens de pagination */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pagination-link:active {
+    animation: pulse 0.3s ease-in-out;
+}
+
+.blog-post {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--surface);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.blog-header {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.blog-title {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.edit-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: var(--surface);
+    text-decoration: none;
     border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.edit-link:hover {
+    background-color: var(--secondary);
+}
+
+.blog-image {
+    margin-bottom: 2rem;
+}
+
+.blog-photo {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.blog-caption {
+    margin-top: 1rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--text-light);
+}
+
+.blog-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+.blog-content p {
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .blog-post {
+        padding: 1rem;
+    }
+
+    .blog-title {
+        font-size: 2rem;
+    }
+}
+
+/* Animation pour le chargement du contenu */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.blog-post {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Effet de zoom sur l'image au survol */
+.blog-photo {
+    transition: transform 0.3s ease;
+}
+
+.blog-photo:hover {
+    transform: scale(1.02);
 }

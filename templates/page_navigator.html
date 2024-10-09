@@ -1,15 +1,30 @@
-<span>
-    {% if page_obj.has_previous %}
-        <a href="?page=1">&laquo; première</a>
-        <a href="?page={{ page_obj.previous_page_number }}">précédente</a>
-    {% endif %}
+<nav class="pagination" aria-label="Navigation des pages">
+    <ul class="pagination-list">
+        {% if page_obj.has_previous %}
+            <li class="pagination-item">
+                <a href="?page=1" class="pagination-link" aria-label="Aller à la première page">&laquo; Première</a>
+            </li>
+            <li class="pagination-item">
+                <a href="?page={{ page_obj.previous_page_number }}" class="pagination-link"
+                   aria-label="Aller à la page précédente">Précédente</a>
+            </li>
+        {% endif %}
 
-    <span>
-        Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}.
-    </span>
+        <li class="pagination-item pagination-current">
+            <span class="pagination-text">
+                Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+            </span>
+        </li>
 
-    {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}">suivante</a>
-        <a href="?page={{ page_obj.paginator.num_pages }}">dernière &raquo;</a>
-    {% endif %}
-</span>
+        {% if page_obj.has_next %}
+            <li class="pagination-item">
+                <a href="?page={{ page_obj.next_page_number }}" class="pagination-link"
+                   aria-label="Aller à la page suivante">Suivante</a>
+            </li>
+            <li class="pagination-item">
+                <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination-link"
+                   aria-label="Aller à la dernière page">Dernière &raquo;</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
